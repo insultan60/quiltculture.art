@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quilt Culture | Books, patterns and games by Natalie "Joy" Caldwell</title>
+<meta name="description" content="Quilt Culture is now online, right here, where quilters can find books to read, games to play, and patterns to sew. Quilting is for everyone.">
+<link rel="canonical" href="https://www.quiltculture.art/">
+<meta property="og:title" content="Quilt Culture">
+<meta property="og:description" content="Quilting is for everyone. Books, patterns and games by Natalie &quot;Joy&quot; Caldwell.">
+<meta property="og:image" content="assets/img/tex-kaleidoscope.jpg">
+<meta name="theme-color" content="#3B0B4F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- stitched scroll progress -->
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- custom cursor (fine pointers only) -->
+<!-- ============ ANNOUNCEMENT ============ -->
+<a class="announce" href="https://www.quiltculture.art/books">
+  <div class="announce-track">
+    <span class="announce-item">NEW! The Case of the Vanishing Quilt: A Quilt Culture Mystery from The Secret Society of Cartoon Quilters. Order now. Click here!</span>
+  </div>
+</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <a class="logo" href="#top" aria-label="Quilt Culture home">
+      <svg class="logo-mark" viewBox="0 0 86.6 100" aria-hidden="true">
+        <polygon points="43.3,0 43.3,50 0,25" fill="#E0218A"/>
+        <polygon points="43.3,0 86.6,25 43.3,50" fill="#FF6B1A"/>
+        <polygon points="86.6,25 86.6,75 43.3,50" fill="#FFC20E"/>
+        <polygon points="86.6,75 43.3,100 43.3,50" fill="#00838F"/>
+        <polygon points="43.3,100 0,75 43.3,50" fill="#6A2C9E"/>
+        <polygon points="0,75 0,25 43.3,50" fill="#FF4FA3"/>
+        <polygon class="logo-stitch" points="43.3,9 78.8,29.5 78.8,70.5 43.3,91 7.8,70.5 7.8,29.5"/>
+      </svg>
+      <span class="logo-word">Quilt Culture</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="https://www.quiltculture.art/secret-society">Secret Society</a>
+      <a href="https://www.quiltculture.art/books">Books</a>
+      <a href="https://www.quiltculture.art/new-page-1">Games</a>
+      <a href="https://www.quiltculture.art/block-of-the-months">Patterns</a>
+      <a href="https://www.quiltculture.art/quilts">Gallery</a>
+      <a href="#about" data-scroll>About</a>
+      <a href="https://www.quiltculture.art/contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://www.quiltculture.art/cart" aria-label="Cart"><span data-lucide="shopping-bag"></span></a>
+      <a class="btn btn-sm btn-gold nav-cta" href="https://www.quiltculture.art/block-of-the-months"><span>Patterns</span></a>
+      <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span data-lucide="menu"></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="icon-btn menu-close" aria-label="Close menu"><span data-lucide="x"></span></button>
+  <nav aria-label="Mobile">
+    <a href="https://www.quiltculture.art/secret-society">Secret Society</a>
+    <a href="https://www.quiltculture.art/books">Books</a>
+    <a href="https://www.quiltculture.art/new-page-1">Games</a>
+    <a href="https://www.quiltculture.art/block-of-the-months">Patterns</a>
+    <a href="https://www.quiltculture.art/quilts">Gallery</a>
+    <a href="#about" data-scroll>About</a>
+    <a href="https://www.quiltculture.art/joyboard">The JOY Board</a>
+    <a href="https://www.quiltculture.art/contact">Contact</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ 1. HERO: patch honeycomb ============ -->
+<section class="hero" id="top">
+  <div class="hero-pin">
+    <!-- the centre hexagon that grows into a full-screen quilt -->
+    <div class="stage-bind" aria-hidden="true"></div>
+    <div class="stage" aria-hidden="true">
+      <img src="assets/img/tex-kaleidoscope.jpg" alt="">
+      <div class="stage-scrim"></div>
+    </div>
+    <svg class="stage-stitch" aria-hidden="true"><polygon/></svg>
+
+    <div class="hero-statement" aria-hidden="true">
+      <p class="statement-line"><span>Quilting is</span></p>
+      <p class="statement-line"><span>for everyone.</span></p>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="line"><span>Welcome to</span></span>
+          <span class="line"><span>Quilt Culture!</span></span>
+        </h1>
+        <p class="hero-lead">This is where quilters find the things they need. Quilting is for everyone.</p>
+        <p class="hero-text">Quilt Culture is now online, right here, where quilters can find books to read, games to play, and patterns to sew.</p>
+        <div class="hero-btns">
+          <a class="btn btn-magenta" href="https://www.quiltculture.art/quilts"><span>See My Award-Winning Quilts</span><span data-lucide="award"></span></a>
+          <a class="btn btn-ghost" href="https://www.quiltculture.art/secret-society"><span>Join the Secret Society</span><span data-lucide="users"></span></a>
+        </div>
+      </div>
+
+      <div class="honeycomb" aria-label="Quilts by Natalie Joy Caldwell">
+        <div class="hc-center" aria-hidden="true"></div>
+        <figure class="hx" data-i="0"><div class="hx-in" style="--bind:#E0218A"><img src="assets/img/quilt-03.jpg" alt="Phoenix art quilt by Natalie Joy Caldwell"></div></figure>
+        <figure class="hx" data-i="1"><div class="hx-in" style="--bind:#FFC20E"><img src="assets/img/quilt-24.jpg" alt="Sampler quilt by Natalie Joy Caldwell"></div></figure>
+        <figure class="hx" data-i="2"><div class="hx-in" style="--bind:#00838F"><img src="assets/img/quilt-10.jpg" alt="Guitar art quilt by Natalie Joy Caldwell"></div></figure>
+        <figure class="hx" data-i="3"><div class="hx-in" style="--bind:#FF6B1A"><img src="assets/img/quilt-19.jpg" alt="JOY letter quilt by Natalie Joy Caldwell"></div></figure>
+        <figure class="hx" data-i="4"><div class="hx-in" style="--bind:#6A2C9E"><img src="assets/img/quilt-23.jpg" alt="Cow art quilt by Natalie Joy Caldwell"></div></figure>
+        <figure class="hx" data-i="5"><div class="hx-in" style="--bind:#7CC242"><img src="assets/img/quilt-25.jpg" alt="Flower sampler quilt by Natalie Joy Caldwell"></div></figure>
+        <span class="swatch" style="--c:#FF4FA3" data-s="0"></span>
+        <span class="swatch" style="--c:#3EC8D6" data-s="1"></span>
+        <span class="swatch" style="--c:#FFC20E" data-s="2"></span>
+        <span class="swatch" style="--c:#D7263D" data-s="3"></span>
+        <span class="swatch" style="--c:#1F5FBF" data-s="4"></span>
+        <span class="swatch" style="--c:#B23AEE" data-s="5"></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 2. EXPLORE ============ -->
+<section class="explore band band-plum" id="explore">
+  <div class="wrap">
+    <div class="explore-head">
+      <h2 class="h2 split-words">The Culture lives on.</h2>
+    </div>
+    <div class="hexgrid" data-tiles>
+      <a class="tile" href="https://www.quiltculture.art/secret-society" style="--c:#6A2C9E;--t:#FFC20E"><span class="tile-img" style="background-image:url(assets/img/joy-cartoon.jpg)"></span><span class="tile-label"><span data-lucide="users"></span>Secret Society</span></a>
+      <a class="tile" href="https://www.quiltculture.art/books" style="--c:#E0218A;--t:#FFF1B8"><span class="tile-img" style="background-image:url(assets/img/book-ss1.jpg)"></span><span class="tile-label"><span data-lucide="book-open"></span>Books</span></a>
+      <a class="tile" href="https://www.quiltculture.art/new-page-1" style="--c:#00838F;--t:#FFF1B8"><span class="tile-img" style="background-image:url(assets/img/game-board.jpg)"></span><span class="tile-label"><span data-lucide="gamepad-2"></span>Games</span></a>
+      <a class="tile" href="https://www.quiltculture.art/block-of-the-months" style="--c:#FF6B1A;--t:#3B0B4F"><span class="tile-img" style="background-image:url(assets/img/pat-0004.jpg)"></span><span class="tile-label"><span data-lucide="scissors"></span>Patterns</span></a>
+      <a class="tile" href="https://www.quiltculture.art/quilts" style="--c:#FFC20E;--t:#3B0B4F"><span class="tile-img" style="background-image:url(assets/img/quilt-26.jpg)"></span><span class="tile-label"><span data-lucide="image"></span>Gallery</span></a>
+      <a class="tile" href="https://www.quiltculture.art/about-1" style="--c:#7CC242;--t:#3B0B4F"><span class="tile-img" style="background-image:url(assets/img/quilt-20.jpg)"></span><span class="tile-label"><span data-lucide="smile"></span>About</span></a>
+      <a class="tile" href="https://www.quiltculture.art/joyboard" style="--c:#FF4FA3;--t:#3B0B4F"><span class="tile-img" style="background-image:url(assets/img/joy-photo-ironing.jpg)"></span><span class="tile-label"><span data-lucide="heart"></span>The JOY Board</span></a>
+      <a class="tile" href="https://www.youtube.com/@quiltculture" style="--c:#D7263D;--t:#FFF1B8"><span class="tile-img" style="background-image:url(assets/img/yt-binding-hd.jpg)"></span><span class="tile-label"><span data-lucide="play"></span>YouTube</span></a>
+      <a class="tile" href="https://www.quiltculture.art/contact" style="--c:#1F5FBF;--t:#FFC20E"><span class="tile-img" style="background-image:url(assets/img/tex-fabric-bolts.jpg)"></span><span class="tile-label"><span data-lucide="mail"></span>Contact</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ABOUT (full About page copy, verbatim, live order) ============ -->
+<section class="about joy" id="about" aria-labelledby="about-title">
+  <div class="about-banner" aria-hidden="true">
+    <img class="about-banner-img" src="assets/img/tex-fabric-bolts.jpg" alt="">
+  </div>
+
+  <div class="about-body">
+    <div class="about-tex" aria-hidden="true"><span></span></div>
+    <div class="wrap joy-grid">
+      <div class="joy-media">
+        <div class="joy-sticky">
+          <div class="joy-hex" data-stitch>
+            <img src="assets/img/joy-cartoon.jpg" alt="Cartoon portrait of Joy, smiling, with glasses and freckles">
+          </div>
+          <figure class="polaroid pol-a"><img src="assets/img/quilt-20.jpg" alt="JOY letter quilt by Natalie Joy Caldwell"></figure>
+          <figure class="polaroid pol-b"><img src="assets/img/joy-photo-fabric.jpg" alt="Fabric bolts stacked on quilt shop tables"></figure>
+        </div>
+      </div>
+
+      <div class="joy-copy">
+        <h2 class="h2 split-words" id="about-title">Hello, and welcome to Quilt Culture! I'm Natalie "Joy" Caldwell.</h2>
+        <ol class="about-story">
+          <li><span class="as-icon"><span data-lucide="scissors"></span></span><p class="lightup">I've been quilting since I was seven years old, almost fifty years now. My grandmother Gogie taught me to quilt, and I come from a long line of sewing ladies.</p></li>
+          <li><span class="as-icon"><span data-lucide="store"></span></span><p class="lightup">My house burned down in the Paradise Camp Fire in 2018, and my husband Mike and I moved to Red Bluff, California, after the fire. There I opened a quilt shop called Quilt Culture.</p></li>
+          <li><span class="as-icon"><span data-lucide="heart-handshake"></span></span><p class="lightup">I have three grandchildren, two of them nonverbal with Autism. That's why I started Aprons for Autism on January 1, 2023. I designed the aprons, and volunteers sew them, so every child with Autism can have an apron.</p></li>
+          <li><span class="as-icon"><span data-lucide="map-pin"></span></span><p class="lightup">The shop in Red Bluff is closed now, and I've moved to Tennessee, but the Culture lives on. Quilt Culture is now online, right here, where quilters can find books to read, games to play, and patterns to sew.</p></li>
+          <li><span class="as-icon"><span data-lucide="book-open"></span></span><p class="lightup">I'm a published author. My first book is "No One Came Out of Their Mother's Vagina the Perfect Quilter," a quilting companion, and I write the Secret Society of Cartoon Quilters mystery series, funny little mystery stories for everybody. I also built a game, Quilting Joy, a game built by a quilter for quilters.</p></li>
+        </ol>
+        <p class="joy-close split-words">Quilting is for everyone, and rules are meant to be questioned and sometimes broken. I'm just here to spread the joy.</p>
+        <a class="btn btn-plum reveal" href="https://www.quiltculture.art/quilts"><span>See My Award-Winning Quilts</span><span data-lucide="award"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. BOOKS: colour-shifting shelf ============ -->
+<section class="books" id="books">
+  <div class="books-pin">
+    <h2 class="books-title">Books by Natalie “Joy” Caldwell</h2>
+    <div class="books-track">
+
+      <article class="book-slide" data-bg="#6A2C9E" data-ink="#FFF1B8" data-accent="#FFC20E">
+        <div class="book-art book-fan">
+          <img class="fan fan-4" src="assets/img/book-ss5.jpg" alt="The Case of the Turned Square cover">
+          <img class="fan fan-3" src="assets/img/book-ss4.jpg" alt="The Case of the Pawned Quilt cover">
+          <img class="fan fan-2" src="assets/img/book-ss3.jpg" alt="The Case of the Rigged Raffle cover">
+          <img class="fan fan-1" src="assets/img/book-ss2.jpg" alt="The Case of the Stranger's Blocks cover">
+          <img class="fan fan-0 cover" src="assets/img/book-ss1.jpg" alt="The Case of the Vanishing Quilt cover">
+        </div>
+        <div class="book-info">
+          <p class="book-label">Secret Society Book 1</p>
+          <h3 class="book-name">The Case of the Vanishing Quilt</h3>
+          <p class="book-sub"><span>A Quilt Culture Mystery</span><span class="book-no">Book 1</span></p>
+          <p class="book-by">by Natalie "Joy" Caldwell</p>
+          <p class="book-blurb">Funny Little Mystery Stories for Everybody.</p>
+          <p class="book-price">Paperback $9.99 <span class="sep" aria-hidden="true"></span> Kindle $4.99</p>
+          <div class="book-btns">
+            <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HRWT4VJR"><span>Buy for Kindle</span><span data-lucide="tablet"></span></a>
+            <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HS1L8499"><span>Buy Paperback</span><span data-lucide="book"></span></a>
+          </div>
+          <p class="book-more"><span class="avail">AVAILABLE NOW</span></p>
+        </div>
+      </article>
+
+      <article class="book-slide" data-bg="#FF6B1A" data-ink="#3B0B4F" data-accent="#3B0B4F">
+        <div class="book-art"><img class="cover" src="assets/img/book-golden-seams.jpg" alt="Mind Your Manors, The Golden Seams cover"></div>
+        <div class="book-info">
+          <p class="book-label"><span>Mind Your Manors</span><span class="book-no">Book 1</span></p>
+          <h3 class="book-name">The Golden Seams</h3>
+          <p class="book-sub">A Quilt Culture Comedy</p>
+          <p class="book-by">by Natalie "Joy" Caldwell</p>
+          <p class="book-blurb">Welcome to Crazy Quilt Manor in McKenzie, Tennessee, where twenty widowed quilters live, sew, gossip, and never, ever agree on anything. Between the perfectionist Frayed Edges, the sequin-loving Loose Threads, and the long-suffering gentlemen of the Batting Cage, there's always a feud brewing, a quilt in the works, and something on fire in the kitchen. Mind Your Manors is a laugh-out-loud Southern comedy series about friendship, second chances, and the seams that hold us all together.</p>
+          <p class="book-price">Kindle $4.99 <span class="sep" aria-hidden="true"></span> Paperback $13.99</p>
+          <div class="book-btns">
+            <a class="btn btn-plum" href="https://www.amazon.com/dp/B0HN4J3N4W"><span>Buy for Kindle</span><span data-lucide="tablet"></span></a>
+            <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HT8M7DLM"><span>Buy Paperback</span><span data-lucide="book"></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-slide" data-bg="#1F5FBF" data-ink="#FFF1B8" data-accent="#FFC20E">
+        <div class="book-art"><img class="cover" src="assets/img/book-companion.jpg" alt="No One Came Out of Their Mother's Vagina the Perfect Quilter cover"></div>
+        <div class="book-info">
+          <p class="book-label">A Quilt Culture Companion</p>
+          <h3 class="book-name book-name-sm">No One Came Out of Their Mother's Vagina the Perfect Quilter</h3>
+          <p class="book-by">by Natalie "Joy" Caldwell</p>
+          <p class="book-blurb">if you've ever ripped out a seam, cursed a pattern, or loved a wonky quilt anyway, this book is for you.</p>
+          <p class="book-price">Kindle $4.99 <span class="sep" aria-hidden="true"></span> Paperback $12.99</p>
+          <div class="book-btns">
+            <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HRWW7YS7"><span>Buy for Kindle</span><span data-lucide="tablet"></span></a>
+            <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HS6873F4"><span>Buy Paperback</span><span data-lucide="book"></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-slide" data-bg="#3B0B4F" data-ink="#FFF1B8" data-accent="#FFC20E">
+        <div class="book-art">
+          <div class="cover cover-soon" data-stitch>
+            <span class="soon-mark"><span data-lucide="pen-line"></span></span>
+            <span class="soon-text">Cover coming soon</span>
+          </div>
+        </div>
+        <div class="book-info">
+          <p class="book-label">Memoir</p>
+          <h3 class="book-name">Quilt Culture</h3>
+          <p class="book-sub">Confessions of a Rule Breaking Quilter</p>
+          <p class="book-by">by Natalie “Joy” Caldwell</p>
+          <p class="book-blurb">Leave your email and we'll let you know the moment a new book is ready to order.</p>
+          <div class="book-btns">
+            <a class="btn btn-gold" href="https://www.quiltculture.art/books#interest-form"><span>Tell Me When It's Out</span><span data-lucide="bell"></span></a>
+          </div>
+          <p class="book-more"><span class="avail">COMING SOON</span></p>
+        </div>
+      </article>
+
+    </div>
+    <div class="books-progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ 5. PATTERNS: the quilt wall ============ -->
+<section class="patterns band band-cream" id="patterns">
+  <div class="pat-pin">
+    <div class="wrap pat-grid">
+      <div class="pat-copy">
+        <h2 class="h2 split-words">Play it in the game. Sew it for real.</h2>
+        <p class="pat-text reveal">PDF patterns are here, look below! New patterns coming soon.</p>
+        <div class="pat-count reveal">
+          <span class="count" data-count="169">169</span>
+          <span class="count-label"><span>The Shop Hop Pattern Book</span><span>all 169 patterns</span></span>
+        </div>
+        <a class="btn btn-magenta reveal" href="https://www.quiltculture.art/block-of-the-months"><span>The Shop Hop Pattern Book</span><span data-lucide="layout-grid"></span></a>
+      </div>
+      <div class="pat-wall-wrap">
+        <div class="pat-wall">
+          <a class="pat" href="https://www.quiltculture.art/store/p/ztjasfk4vstt65048xrlnhl93iv04o"><img src="assets/img/pat-0001.jpg" alt="Nine Patch quilt pattern"><span class="pat-cap"><b>Nine Patch</b><small>QJ-0001</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/1mbexn241n44jfsvnomfjvcb5922ca"><img src="assets/img/pat-0002.jpg" alt="Rail Fence quilt pattern"><span class="pat-cap"><b>Rail Fence</b><small>QJ-0002</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/log-cabin-quilt-pattern-qj-0003-pdf-download"><img src="assets/img/pat-0003.jpg" alt="Log Cabin quilt pattern"><span class="pat-cap"><b>Log Cabin</b><small>QJ-0003</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/ohio-star-quilt-pattern-qj-0004-pdf-download"><img src="assets/img/pat-0004.jpg" alt="Ohio Star quilt pattern"><span class="pat-cap"><b>Ohio Star</b><small>QJ-0004</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/flying-geese-quilt-pattern-qj-0005-pdf-download"><img src="assets/img/pat-0005.jpg" alt="Flying Geese quilt pattern"><span class="pat-cap"><b>Flying Geese</b><small>QJ-0005</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/drunkards-path-quilt-pattern-qj-0006-pdf-download"><img src="assets/img/pat-0006.jpg" alt="Drunkard's Path quilt pattern"><span class="pat-cap"><b>Drunkard's Path</b><small>QJ-0006</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/churn-dash-quilt-pattern-qj-0009-pdf-download"><img src="assets/img/pat-0009.jpg" alt="Churn Dash quilt pattern"><span class="pat-cap"><b>Churn Dash</b><small>QJ-0009</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <a class="pat" href="https://www.quiltculture.art/store/p/pinwheel-quilt-pattern-qj-0010-pdf-download"><img src="assets/img/pat-0010.jpg" alt="Pinwheel quilt pattern"><span class="pat-cap"><b>Pinwheel</b><small>QJ-0010</small><span class="pat-buy">Buy now <span>$5</span></span></span></a>
+          <svg class="pat-seams" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 200">
+            <line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="300" y1="0" x2="300" y2="200"/><line x1="0" y1="100" x2="400" y2="100"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. QUILTING JOY GAME ============ -->
+<section class="game band band-purple" id="game">
+  <div class="wrap">
+    <div class="game-head">
+      <h2 class="game-title split-words">Quilting Joy</h2>
+      <p class="game-soon reveal">COMING SOON</p>
+      <p class="game-tag reveal">A game built by a quilter for quilters, so quilters can enjoy playing games on their phone too.</p>
+    </div>
+    <div class="game-grid">
+      <div class="game-device-col">
+        <div class="device">
+          <div class="device-screen">
+            <img class="scr is-on" src="assets/img/game-welcome.jpg" alt="Quilting Joy welcome screen">
+            <img class="scr" src="assets/img/game-board.jpg" alt="Quilting Joy shop hop game board">
+            <img class="scr" src="assets/img/game-level.jpg" alt="Quilting Joy quilter level screen">
+            <img class="scr" src="assets/img/game-room.jpg" alt="Quilting Joy sewing room screen">
+            <span class="scr-sweep" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <ol class="game-steps">
+        <li class="step"><img class="step-img" src="assets/img/game-welcome.jpg" alt=""><span class="step-icon"><span data-lucide="coins"></span></span><h3>Quilt Chits</h3><p>The game's money. You earn chits for landing on squares, rolling doubles, passing Guild Night Payday, finishing quilts and winning prizes. Spend them on supplies, shops and your sewing room.</p></li>
+        <li class="step"><img class="step-img" src="assets/img/game-board.jpg" alt=""><span class="step-icon"><span data-lucide="sparkle"></span></span><h3>Mystery Quilt of the Week</h3><p>Tap the Mystery Quilt card in the middle of the board. A new mystery quilt starts every week, and a new step opens each day for 7 days.</p></li>
+        <li class="step"><img class="step-img" src="assets/img/game-level.jpg" alt=""><span class="step-icon"><span data-lucide="trophy"></span></span><h3>Your level</h3><p>Your level goes up as you finish quilts, from Beginner Quilter all the way to Goddess of Quilting. Your quilts get bigger as you level up.</p></li>
+        <li class="step"><img class="step-img" src="assets/img/game-room.jpg" alt=""><span class="step-icon"><span data-lucide="sofa"></span></span><h3>My Room</h3><p>Your own sewing room. Decorate it with wallpaper, rugs, furniture and a pet, and hang up to 6 of your quilts.</p>
+          <a class="btn btn-gold" href="#newsletter" data-scroll><span>Sign Up</span><span data-lucide="bell"></span></a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. SECRET SOCIETY ============ -->
+<section class="society band band-gold" id="society">
+  <div class="tex" aria-hidden="true"><span style="background-image:url(assets/img/tex-hexagons.jpg)"></span></div>
+  <div class="wrap society-grid">
+    <div class="society-copy">
+      <h2 class="h2 split-words">Join the Secret Society of Cartoon Quilters</h2>
+      <p class="society-tag reveal">Funny Little Mystery Stories for Everybody.</p>
+      <p class="reveal">Add yourself to our group! Joy will cartoon your photo by hand and add your cartoon portrait to the Society wall.</p>
+      <ol class="society-steps">
+        <li class="reveal"><span data-lucide="mouse-pointer-click"></span><span>Click the button for the email you use. A new email to Joy opens for you.</span></li>
+        <li class="reveal"><span data-lucide="paperclip"></span><span>Type your name, then attach a close-up photo of your face.</span></li>
+        <li class="reveal"><span data-lucide="send"></span><span>Press send. That's it!</span></li>
+      </ol>
+      <a class="btn btn-plum reveal" href="https://www.quiltculture.art/secret-society"><span>Join the Secret Society</span><span data-lucide="users"></span></a>
+    </div>
+    <div class="society-wall">
+      <h3 class="wall-title">The Society Wall</h3>
+      <div class="wall">
+        <figure class="member" style="--c:#E0218A"><div class="member-hex"><img src="assets/img/joy-cartoon.jpg" alt="Joy's cartoon portrait"></div><figcaption><b>Joy</b> Member No. 1</figcaption></figure>
+        <figure class="member" style="--c:#6A2C9E"><div class="member-hex"><img src="assets/img/member-kelisu.jpg" alt="KeliSu cartoon portrait"></div><figcaption><b>KeliSu</b> Member No. 2</figcaption></figure>
+        <figure class="member" style="--c:#00838F"><div class="member-hex"><img src="assets/img/member-chachi.jpg" alt="Chachi cartoon portrait"></div><figcaption><b>Chachi</b> Member No. 3</figcaption></figure>
+        <figure class="member" style="--c:#FF6B1A"><div class="member-hex"><img src="assets/img/member-deedee.jpg" alt="DeeDee cartoon portrait"></div><figcaption><b>DeeDee</b> Member No. 4</figcaption></figure>
+        <figure class="member member-open"><div class="member-hex" data-stitch><span>Your cartoon here!</span></div><figcaption>Member No. 5</figcaption></figure>
+        <figure class="member member-open"><div class="member-hex" data-stitch><span>Your cartoon here!</span></div><figcaption>Member No. 6</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. GALLERY ============ -->
+<section class="gallery band band-plum" id="gallery">
+  <div class="wrap gallery-head">
+    <h2 class="h2 split-words">Quilt Gallery</h2>
+    <p class="reveal">Click any quilt to see it up close.</p>
+    <a class="btn btn-gold reveal" href="https://www.quiltculture.art/quilts"><span>See My Award-Winning Quilts</span><span data-lucide="award"></span></a>
+  </div>
+  <div class="rows">
+    <div class="row" data-dir="-1">
+      <div class="row-track">
+        <button class="q" data-full="assets/img/quilt-01.jpg"><img src="assets/img/quilt-01.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-03.jpg"><img src="assets/img/quilt-03.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-24.jpg"><img src="assets/img/quilt-24.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-10.jpg"><img src="assets/img/quilt-10.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-26.jpg"><img src="assets/img/quilt-26.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-05.jpg"><img src="assets/img/quilt-05.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-19.jpg"><img src="assets/img/quilt-19.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-09.jpg"><img src="assets/img/quilt-09.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-11.jpg"><img src="assets/img/quilt-11.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="row" data-dir="1">
+      <div class="row-track">
+        <button class="q" data-full="assets/img/quilt-23.jpg"><img src="assets/img/quilt-23.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-25.jpg"><img src="assets/img/quilt-25.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-02.jpg"><img src="assets/img/quilt-02.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-22.jpg"><img src="assets/img/quilt-22.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-04.jpg"><img src="assets/img/quilt-04.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-20.jpg"><img src="assets/img/quilt-20.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-07.jpg"><img src="assets/img/quilt-07.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-12.jpg"><img src="assets/img/quilt-12.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. APRONS FOR AUTISM: cinematic film frame ============ -->
+<section class="aprons band band-magenta" id="aprons">
+  <div class="ap-pin">
+    <div class="wrap ap-head">
+      <h2 class="aprons-title"><span class="line"><span>Aprons for</span></span><span class="line"><span>Autism!</span></span></h2>
+    </div>
+
+    <div class="ap-frame">
+      <button class="ap-media vid" data-yt="7Ii5JXgRjfM" data-title="How to Make an Adult Size Apron" aria-label="Play video: How to Make an Adult Size Apron">
+        <img class="ap-img" src="assets/img/yt-apron-hd.jpg" alt="">
+        <span class="ap-shade" aria-hidden="true"></span>
+        <span class="ap-play" aria-hidden="true"><span data-lucide="play"></span></span>
+      </button>
+      <span class="ap-bar ap-bar-top" aria-hidden="true"></span>
+      <span class="ap-bar ap-bar-bot"><span class="ap-caption">How to Make an Adult Size Apron</span></span>
+    </div>
+
+    <button class="ap-pip vid" data-yt="ElQSxgxR_DA" data-title="Answers to Questions about Aprons For Autism">
+      <span class="ap-pip-thumb"><img src="assets/img/yt-answers-hd.jpg" alt=""><span class="ap-pip-play" aria-hidden="true"><span data-lucide="play"></span></span></span>
+      <span class="ap-pip-title">Answers to Questions about Aprons For Autism</span>
+    </button>
+  </div>
+
+  <div class="wrap ap-story">
+    <article class="ap-clip" data-stitch>
+      <span class="ap-clip-mark"><span data-lucide="newspaper"></span></span>
+      <p class="ap-clip-text">Aprons for Autism was featured on the front page of the Corning Observer! Click the link below for article.</p>
+      <a class="ap-clip-link" href="https://www.appeal-democrat.com/corning_observer/aprons-for-autism-grant-helps-with-special-needs-children/article_51f3afde-87ff-11ee-b31c-d3cb6fbb9f70.html" target="_blank" rel="noopener"><span>Aprons for Autism grant helps with special needs children</span><span class="ap-clip-src">appeal-democrat.com <span data-lucide="external-link"></span></span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 10. TIPS / VIDEOS ============ -->
+<section class="tips band band-cream" id="tips">
+  <div class="wrap">
+    <div class="tips-head">
+      <h2 class="h2 split-words">Fun, easy tips and tricks from Natalie herself.</h2>
+      <div class="tips-links reveal">
+        <a class="btn btn-magenta" href="https://www.youtube.com/@quiltculture" target="_blank" rel="noopener"><span>YouTube Channel</span><span data-lucide="youtube"></span></a>
+        <a class="btn btn-outline" href="https://www.instagram.com/quilt_culture" target="_blank" rel="noopener"><span>@quilt_culture</span><span data-lucide="instagram"></span></a>
+      </div>
+    </div>
+    <div class="tips-grid">
+      <button class="vid vid-feature reveal" data-yt="CXlBtAZjLFk" data-start="19"><span class="vid-thumb"><img src="assets/img/yt-binding-hd.jpg" alt="" loading="lazy"><span class="vid-play"><span data-lucide="play"></span></span></span><span class="vid-title">How to Attach Binding...</span></button>
+      <button class="vid reveal" data-yt="cRRD6xuc12s"><span class="vid-thumb"><img src="assets/img/yt-paper-piecing-hd.jpg" alt="" loading="lazy"><span class="vid-play"><span data-lucide="play"></span></span></span><span class="vid-title">Lie and cheat your way thru Paper Piecing Part 1</span></button>
+      <button class="vid reveal" data-yt="Mls5F4Q4YhI"><span class="vid-thumb"><img src="assets/img/yt-hand-binding-hd.jpg" alt="" loading="lazy"><span class="vid-play"><span data-lucide="play"></span></span></span><span class="vid-title">Hand binding</span></button>
+      <button class="vid reveal" data-yt="3ASw4Ii0wC4"><span class="vid-thumb"><img src="assets/img/yt-squaring-hd.jpg" alt="" loading="lazy"><span class="vid-play"><span data-lucide="play"></span></span></span><span class="vid-title">Squaring up a quilt...how to guide</span></button>
+      <button class="vid reveal" data-yt="tDTKvjbQNs8"><span class="vid-thumb"><img src="assets/img/yt-rag-quilt-hd.jpg" alt="" loading="lazy"><span class="vid-play"><span data-lucide="play"></span></span></span><span class="vid-title">Really Easy Rag Quilt!</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. QUOTE ============ -->
+<section class="quote band band-tangerine" id="quote">
+  <div class="tex" aria-hidden="true"><span style="background-image:url(assets/img/tex-hexagons.jpg)"></span></div>
+  <div class="wrap quote-inner">
+    <span data-lucide="quote" class="quote-icon"></span>
+    <blockquote>
+      <p class="lightup lightup-big">Quilting inspires me because you can literally create anything from fabric. You can have an infinite number of people create the same pattern and they will all look unique.</p>
+      <footer class="quote-by reveal"><img src="assets/img/joy-cartoon.jpg" alt=""><span>Natalie Caldwell</span></footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ 12. NEWSLETTER ============ -->
+<section class="newsletter band band-purple" id="newsletter">
+  <div class="tex" aria-hidden="true"><span style="background-image:url(assets/img/tex-kaleidoscope.jpg)"></span></div>
+  <div class="wrap">
+    <div class="nl-card" data-stitch>
+      <span class="nl-patch" style="--c:#E0218A" data-p="0"></span>
+      <span class="nl-patch" style="--c:#FFC20E" data-p="1"></span>
+      <span class="nl-patch" style="--c:#00838F" data-p="2"></span>
+      <span class="nl-patch" style="--c:#FF6B1A" data-p="3"></span>
+      <img class="nl-joy" src="assets/img/joy-cartoon.jpg" alt="">
+      <h2 class="h2 split-words">Stay up to date with all the Joy at Quilt Culture.</h2>
+      <p class="reveal">Sign up to receive news and updates.</p>
+      <form class="nl-form reveal" novalidate>
+        <label class="sr" for="nl-email">Email Address</label>
+        <input id="nl-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+        <button class="btn btn-magenta" type="submit"><span>Sign Up</span><span data-lucide="send"></span></button>
+      </form>
+      <p class="nl-note reveal"><span data-lucide="lock"></span>We respect your privacy.</p>
+      <p class="nl-done" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 13. FOOTER ============ -->
+<footer class="footer band band-plum" id="footer">
+  <div class="wrap">
+    <div class="foot-word" aria-label="Quilt Culture">
+      <!-- letters are built by main.js -->
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <a href="https://www.quiltculture.art/secret-society">Secret Society</a>
+        <a href="https://www.quiltculture.art/books">Books</a>
+        <a href="https://www.quiltculture.art/new-page-1">Games</a>
+        <a href="https://www.quiltculture.art/block-of-the-months">Patterns</a>
+        <a href="https://www.quiltculture.art/quilts">Gallery</a>
+      </div>
+      <div class="foot-col">
+        <h3>More</h3>
+        <a href="#about" data-scroll>About</a>
+        <a href="https://www.quiltculture.art/joyboard">The JOY Board</a>
+        <a href="https://www.quiltculture.art/newsletters">Newsletters</a>
+        <a href="https://www.quiltculture.art/youtube-channel">YouTube Channel</a>
+        <a href="https://www.quiltculture.art/contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h3>Contact</h3>
+        <a href="mailto:natalie@quiltculture.art"><span data-lucide="mail"></span>natalie@quiltculture.art</a>
+        <a href="tel:+15303218833"><span data-lucide="phone"></span>(530)321-8833</a>
+        <div class="foot-social">
+          <a class="icon-btn" href="https://www.facebook.com/quiltculturejoy/" aria-label="Facebook"><span data-lucide="facebook"></span></a>
+          <a class="icon-btn" href="https://www.instagram.com/quilt_culture" aria-label="Instagram"><span data-lucide="instagram"></span></a>
+          <a class="icon-btn" href="https://www.youtube.com/@quiltculture" aria-label="YouTube"><span data-lucide="youtube"></span></a>
+          <a class="icon-btn" href="https://g.page/r/CfXNbmbwzyXqEBM/review" aria-label="Google review"><span data-lucide="star"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Quilt Culture</p>
+      <p><a href="https://www.quiltculture.art/privacy">Privacy</a><a href="https://www.quiltculture.art/terms">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- lightbox for quilts and videos -->
+<div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Viewer">
+  <button class="icon-btn lb-close" aria-label="Close"><span data-lucide="x"></span></button>
+  <div class="lb-body"></div>
+</div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/lucide.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
