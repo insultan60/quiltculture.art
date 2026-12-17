@@ -10,6 +10,35 @@
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   const root = document.documentElement;
 
+  /* ---------- page-to-page transition: a quilt curtain wipes over, the next page loads, it lifts ---------- */
+  const curtain = document.createElement('div');
+  curtain.className = 'curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  curtain.innerHTML = '<span></span><span></span><span></span><span></span><span></span>';
+  document.body.appendChild(curtain);
+  if (sessionStorage.getItem('qc-wipe') && !reduce) {
+    sessionStorage.removeItem('qc-wipe');
+    curtain.classList.add('is-in', 'no-anim');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      curtain.classList.remove('no-anim', 'is-in');
+      curtain.classList.add('is-out');
+    }));
+  }
+  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-in'); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (!/^[a-z-]+\.html(#.*)?$/.test(href)) return;
+    const here = location.pathname.split('/').pop() || 'index.html';
+    if (href.split('#')[0] === here) return;
+    e.preventDefault();
+    sessionStorage.setItem('qc-wipe', '1');
+    curtain.classList.remove('is-out');
+    curtain.classList.add('is-in');
+    setTimeout(() => (location.href = href), 620);
+  });
+
   /* ---------- icons ---------- */
   if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 2.2 } });
 
@@ -119,11 +148,11 @@
     setTimeout(() => lbBody.replaceChildren(), 350);
     if (lastFocus) lastFocus.focus();
   }
-  $('.lb-close').addEventListener('click', closeLB);
-  lb.addEventListener('click', e => { if (e.target === lb || e.target === lbBody) closeLB(); });
+  if (lb) $('.lb-close').addEventListener('click', closeLB);
+  if (lb) lb.addEventListener('click', e => { if (e.target === lb || e.target === lbBody) closeLB(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (lb.classList.contains('is-open')) closeLB();
+    if (lb && lb.classList.contains('is-open')) closeLB();
     else if (menu.classList.contains('is-open')) setMenu(false);
   });
   document.addEventListener('click', e => {
@@ -155,7 +184,7 @@
 
   /* ---------- newsletter (front end only) ---------- */
   const form = $('.nl-form');
-  form.addEventListener('submit', e => {
+  if (form) form.addEventListener('submit', e => {
     e.preventDefault();
     const input = form.querySelector('input');
     if (!input.checkValidity()) { input.reportValidity(); return; }
@@ -192,13 +221,37 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ nullTargetWarn: false });
+  // the same script runs on every page: skip any effect whose elements are not on this page
+  const missing = sel => typeof sel === 'string' && !document.querySelector(sel);
+  const ft = gsap.fromTo.bind(gsap);
+  gsap.fromTo = (t, from, to) => (missing(t) || missing(to?.scrollTrigger?.trigger) ? gsap.timeline() : ft(t, from, to));
+  const tlOrig = gsap.timeline.bind(gsap);
+  gsap.timeline = vars => (vars && missing(vars.scrollTrigger?.trigger) ? tlOrig() : tlOrig(vars));
 
   /* ---------- smooth scroll ---------- */
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis = new Lenis({
+      duration: 1.25,
+      easing: t => 1 - Math.pow(1 - t, 4),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4
+    });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+  }
+  // glide with a gentle ease-in-out; distance sets the time so short hops stay quick
+  function goTo(t) {
+    const navH = ($('#nav')?.offsetHeight || 0) + 16;
+    if (!lenis) { t.scrollIntoView({ behavior: 'smooth' }); return; }
+    const dist = Math.abs(t.getBoundingClientRect().top);
+    lenis.scrollTo(t, {
+      offset: -navH,
+      duration: Math.min(2.2, Math.max(0.9, dist / 1800)),
+      easing: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+    });
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
@@ -207,8 +260,14 @@
     if (!t) return;
     e.preventDefault();
     if (menu.classList.contains('is-open')) setMenu(false);
-    lenis ? lenis.scrollTo(t, { offset: -24, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' });
+    goTo(t);
+    history.replaceState(null, '', id);
   }));
+  // arriving from another page with #section: glide there once the page is laid out
+  if (location.hash.length > 1) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t) addEventListener('load', () => setTimeout(() => { ScrollTrigger.refresh(); goTo(t); }, 150));
+  }
 
   /* ---------- nav hide / progress ---------- */
   const nav = $('#nav');
@@ -236,7 +295,7 @@
       el.addEventListener('pointerleave', () => (el.style.translate = ''));
     });
     const hc = $('.honeycomb');
-    hc.addEventListener('pointermove', e => {
+    if (hc) hc.addEventListener('pointermove', e => {
       const r = hc.getBoundingClientRect();
       const dx = (e.clientX - r.left) / r.width - 0.5;
       const dy = (e.clientY - r.top) / r.height - 0.5;
@@ -368,7 +427,7 @@
     const tl = gsap.timeline({
       onUpdate: sync,
       scrollTrigger: {
-        trigger: pin, start: 'top top', end: '+=230%', pin: true, scrub: 1, invalidateOnRefresh: true,
+        trigger: pin, start: 'top top', end: '+=230%', pin: true, scrub: 1.4, invalidateOnRefresh: true,
         onRefresh: sync
       }
     });
@@ -401,7 +460,7 @@
     booksSec.style.setProperty('--ink', s.dataset.ink);
     booksSec.style.setProperty('--accent', s.dataset.accent);
   }
-  setBookColours(slides[0]);
+  if (slides.length) setBookColours(slides[0]);
 
   function booksScene() {
     const track = $('.books-track');
@@ -411,7 +470,7 @@
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.books-pin', start: 'top top', end: () => '+=' + (n - 1) * step() * 1.1,
-        pin: true, scrub: 1, invalidateOnRefresh: true,
+        pin: true, scrub: 1.4, invalidateOnRefresh: true,
         // when the reader stops scrolling, settle on the nearest whole book instead of resting between two
         snap: { snapTo: 1 / (n - 1), inertia: false, duration: { min: 0.3, max: 0.8 }, delay: 0.12, ease: 'power2.inOut' }
       }
@@ -495,7 +554,7 @@
   });
   gsap.fromTo('.pat-seams', { opacity: 0 }, { opacity: 1, scrollTrigger: { trigger: '.pat-wall', start: 'center 62%', end: 'center 50%', scrub: true } });
   const countEl = $('.count');
-  ScrollTrigger.create({
+  if (countEl) ScrollTrigger.create({
     trigger: countEl, start: 'top 88%', once: true,
     onEnter: () => {
       const o = { v: 0 };
@@ -523,8 +582,8 @@
       trigger: s, start: 'top 55%', end: 'bottom 55%',
       onToggle: self => self.isActive && showScreen(i)
     }));
-    steps[0].classList.add('is-on');
-    gsap.fromTo('.device', { rotation: -7 }, { rotation: 4, ease: 'none', scrollTrigger: { trigger: '.game-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (steps[0]) steps[0].classList.add('is-on');
+    if ($('.game-grid')) gsap.fromTo('.device', { rotation: -7 }, { rotation: 4, ease: 'none', scrollTrigger: { trigger: '.game-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
   /* =========================================================
@@ -534,7 +593,7 @@
   function apronsScene() {
     const tl = gsap.timeline({
       // lowest priority: must refresh after the hero and books pins above it have added their spacers
-      scrollTrigger: { trigger: '.ap-pin', start: 'top top', end: '+=190%', pin: true, scrub: 1, invalidateOnRefresh: true, refreshPriority: -1 }
+      scrollTrigger: { trigger: '.ap-pin', start: 'top top', end: '+=190%', pin: true, scrub: 1.4, invalidateOnRefresh: true, refreshPriority: -1 }
     });
     tl.fromTo('.ap-frame', { clipPath: 'inset(42% 16% 6% 16% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 0.55 }, 0)
       .fromTo('.ap-head', { y: 0, opacity: 1 }, { y: -160, opacity: 0, ease: 'power2.in', duration: 0.4 }, 0)
@@ -609,11 +668,11 @@
      ========================================================= */
   function buildScenes() {
     mm.add('(min-width: 900px)', () => {
-      const undoHero = heroScene();
-      const undoBooks = booksScene();
-      gameScene();
-      apronsScene();
-      return () => { undoHero(); undoBooks(); };
+      const undoHero = pin ? heroScene() : null;
+      const undoBooks = slides.length ? booksScene() : null;
+      if (steps.length) gameScene();
+      if ($('.ap-pin')) apronsScene();
+      return () => { undoHero && undoHero(); undoBooks && undoBooks(); };
     });
     mm.add('(max-width: 899px)', () => {
       steps.forEach(s => s.classList.add('is-on'));
@@ -626,7 +685,7 @@
   function start() {
     if (started) return;
     started = true;
-    if (scrollY > 40) {
+    if (!pin || scrollY > 40) {
       gsap.set('.hero-inner', { visibility: 'visible' });
       buildScenes();
       return;

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Quilt Culture</title>
+<meta name="description" content="Quilt Culture is now online, right here, where quilters can find books to read, games to play, and patterns to sew. Quilting is for everyone.">
+<meta property="og:title" content="Quilt Culture">
+<meta property="og:description" content="Quilting is for everyone. Books, patterns and games by Natalie &quot;Joy&quot; Caldwell.">
+<meta property="og:image" content="assets/img/tex-kaleidoscope.jpg">
+<meta name="theme-color" content="#3B0B4F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- stitched scroll progress -->
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- custom cursor (fine pointers only) -->
+<!-- ============ ANNOUNCEMENT ============ -->
+<a class="announce" href="books.html">
+  <div class="announce-track">
+    <span class="announce-item">NEW! The Case of the Vanishing Quilt: A Quilt Culture Mystery from The Secret Society of Cartoon Quilters. Order now. Click here!</span>
+  </div>
+</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <a class="logo" href="index.html" aria-label="Quilt Culture home">
+      <svg class="logo-mark" viewBox="0 0 86.6 100" aria-hidden="true">
+        <polygon points="43.3,0 43.3,50 0,25" fill="#E0218A"/>
+        <polygon points="43.3,0 86.6,25 43.3,50" fill="#FF6B1A"/>
+        <polygon points="86.6,25 86.6,75 43.3,50" fill="#FFC20E"/>
+        <polygon points="86.6,75 43.3,100 43.3,50" fill="#00838F"/>
+        <polygon points="43.3,100 0,75 43.3,50" fill="#6A2C9E"/>
+        <polygon points="0,75 0,25 43.3,50" fill="#FF4FA3"/>
+        <polygon class="logo-stitch" points="43.3,9 78.8,29.5 78.8,70.5 43.3,91 7.8,70.5 7.8,29.5"/>
+      </svg>
+      <span class="logo-word">Quilt Culture</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="secret-society.html">Secret Society</a>
+      <a href="books.html">Books</a>
+      <a href="games.html">Games</a>
+      <a href="patterns.html">Patterns</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="about.html" data-scroll>About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="patterns.html" aria-label="Cart"><span data-lucide="shopping-bag"></span></a>
+      <a class="btn btn-sm btn-gold nav-cta" href="patterns.html"><span>Patterns</span></a>
+      <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span data-lucide="menu"></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="icon-btn menu-close" aria-label="Close menu"><span data-lucide="x"></span></button>
+  <nav aria-label="Mobile">
+    <a href="secret-society.html">Secret Society</a>
+    <a href="books.html">Books</a>
+    <a href="games.html">Games</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="about.html" data-scroll>About</a>
+    <a href="about.html">The JOY Board</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-hero band band-plum" id="top">
+  <div class="tex" aria-hidden="true"><span style="background-image:url(assets/img/tex-hexagons.jpg)"></span></div>
+  <span class="ph-hex" style="--c:#E0218A" aria-hidden="true"></span>
+  <span class="ph-hex" style="--c:#3EC8D6" aria-hidden="true"></span>
+  <span class="ph-hex" style="--c:#FFC20E" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="ph-crumb reveal"><a href="index.html">Home</a><span data-lucide="chevron-right"></span><span>Gallery</span></p>
+    <h1 class="ph-title split-words">Award-winning quilts</h1>
+    <p class="ph-lead reveal"><span class="ph-icon" data-lucide="image"></span>Quilts by Natalie "Joy" Caldwell, and the story of Aprons for Autism.</p>
+  </div>
+</section>
+
+<!-- ============ 8. GALLERY ============ -->
+<section class="gallery band band-plum" id="gallery">
+  <div class="wrap gallery-head">
+    <h2 class="h2 split-words">Quilt Gallery</h2>
+    <p class="reveal">Click any quilt to see it up close.</p>
+    <a class="btn btn-gold reveal" href="gallery.html"><span>See My Award-Winning Quilts</span><span data-lucide="award"></span></a>
+  </div>
+  <div class="rows">
+    <div class="row" data-dir="-1">
+      <div class="row-track">
+        <button class="q" data-full="assets/img/quilt-01.jpg"><img src="assets/img/quilt-01.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-03.jpg"><img src="assets/img/quilt-03.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-24.jpg"><img src="assets/img/quilt-24.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-10.jpg"><img src="assets/img/quilt-10.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-26.jpg"><img src="assets/img/quilt-26.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-05.jpg"><img src="assets/img/quilt-05.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-19.jpg"><img src="assets/img/quilt-19.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-09.jpg"><img src="assets/img/quilt-09.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-11.jpg"><img src="assets/img/quilt-11.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="row" data-dir="1">
+      <div class="row-track">
+        <button class="q" data-full="assets/img/quilt-23.jpg"><img src="assets/img/quilt-23.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-25.jpg"><img src="assets/img/quilt-25.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-02.jpg"><img src="assets/img/quilt-02.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-22.jpg"><img src="assets/img/quilt-22.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-04.jpg"><img src="assets/img/quilt-04.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-20.jpg"><img src="assets/img/quilt-20.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-07.jpg"><img src="assets/img/quilt-07.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+        <button class="q" data-full="assets/img/quilt-12.jpg"><img src="assets/img/quilt-12.jpg" alt="Quilt by Natalie Joy Caldwell" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 9. APRONS FOR AUTISM: cinematic film frame ============ -->
+<section class="aprons band band-magenta" id="aprons">
+  <div class="ap-pin">
+    <div class="wrap ap-head">
+      <h2 class="aprons-title"><span class="line"><span>Aprons for</span></span><span class="line"><span>Autism!</span></span></h2>
+    </div>
+
+    <div class="ap-frame">
+      <button class="ap-media vid" data-yt="7Ii5JXgRjfM" data-title="How to Make an Adult Size Apron" aria-label="Play video: How to Make an Adult Size Apron">
+        <img class="ap-img" src="assets/img/yt-apron-hd.jpg" alt="">
+        <span class="ap-shade" aria-hidden="true"></span>
+        <span class="ap-play" aria-hidden="true"><span data-lucide="play"></span></span>
+      </button>
+      <span class="ap-bar ap-bar-top" aria-hidden="true"></span>
+      <span class="ap-bar ap-bar-bot"><span class="ap-caption">How to Make an Adult Size Apron</span></span>
+    </div>
+
+    <button class="ap-pip vid" data-yt="ElQSxgxR_DA" data-title="Answers to Questions about Aprons For Autism">
+      <span class="ap-pip-thumb"><img src="assets/img/yt-answers-hd.jpg" alt=""><span class="ap-pip-play" aria-hidden="true"><span data-lucide="play"></span></span></span>
+      <span class="ap-pip-title">Answers to Questions about Aprons For Autism</span>
+    </button>
+  </div>
+
+  <div class="wrap ap-story">
+    <article class="ap-clip" data-stitch>
+      <span class="ap-clip-mark"><span data-lucide="newspaper"></span></span>
+      <p class="ap-clip-text">Aprons for Autism was featured on the front page of the Corning Observer! Click the link below for article.</p>
+      <a class="ap-clip-link" href="https://www.appeal-democrat.com/corning_observer/aprons-for-autism-grant-helps-with-special-needs-children/article_51f3afde-87ff-11ee-b31c-d3cb6fbb9f70.html" target="_blank" rel="noopener"><span>Aprons for Autism grant helps with special needs children</span><span class="ap-clip-src">appeal-democrat.com <span data-lucide="external-link"></span></span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 12. NEWSLETTER ============ -->
+<section class="newsletter band band-purple" id="newsletter">
+  <div class="tex" aria-hidden="true"><span style="background-image:url(assets/img/tex-kaleidoscope.jpg)"></span></div>
+  <div class="wrap">
+    <div class="nl-card" data-stitch>
+      <span class="nl-patch" style="--c:#E0218A" data-p="0"></span>
+      <span class="nl-patch" style="--c:#FFC20E" data-p="1"></span>
+      <span class="nl-patch" style="--c:#00838F" data-p="2"></span>
+      <span class="nl-patch" style="--c:#FF6B1A" data-p="3"></span>
+      <img class="nl-joy" src="assets/img/joy-cartoon.jpg" alt="">
+      <h2 class="h2 split-words">Stay up to date with all the Joy at Quilt Culture.</h2>
+      <p class="reveal">Sign up to receive news and updates.</p>
+      <form class="nl-form reveal" novalidate>
+        <label class="sr" for="nl-email">Email Address</label>
+        <input id="nl-email" type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+        <button class="btn btn-magenta" type="submit"><span>Sign Up</span><span data-lucide="send"></span></button>
+      </form>
+      <p class="nl-note reveal"><span data-lucide="lock"></span>We respect your privacy.</p>
+      <p class="nl-done" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 13. FOOTER ============ -->
+<footer class="footer band band-plum" id="footer">
+  <div class="wrap">
+    <div class="foot-word" aria-label="Quilt Culture">
+      <!-- letters are built by main.js -->
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <a href="secret-society.html">Secret Society</a>
+        <a href="books.html">Books</a>
+        <a href="games.html">Games</a>
+        <a href="patterns.html">Patterns</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+      <div class="foot-col">
+        <h3>More</h3>
+        <a href="about.html" data-scroll>About</a>
+        <a href="about.html">The JOY Board</a>
+        <a href="#newsletter">Newsletters</a>
+        <a href="about.html#tips">YouTube Channel</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h3>Contact</h3>
+        <a href="mailto:natalie@quiltculture.art"><span data-lucide="mail"></span>natalie@quiltculture.art</a>
+        <a href="tel:+15303218833"><span data-lucide="phone"></span>(530)321-8833</a>
+        <div class="foot-social">
+          <a class="icon-btn" href="https://www.facebook.com/quiltculturejoy/" aria-label="Facebook"><span data-lucide="facebook"></span></a>
+          <a class="icon-btn" href="https://www.instagram.com/quilt_culture" aria-label="Instagram"><span data-lucide="instagram"></span></a>
+          <a class="icon-btn" href="https://www.youtube.com/@quiltculture" aria-label="YouTube"><span data-lucide="youtube"></span></a>
+          <a class="icon-btn" href="https://g.page/r/CfXNbmbwzyXqEBM/review" aria-label="Google review"><span data-lucide="star"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Quilt Culture</p>
+      <p><a href="contact.html">Privacy</a><a href="contact.html">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- lightbox for quilts and videos -->
+<div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Viewer">
+  <button class="icon-btn lb-close" aria-label="Close"><span data-lucide="x"></span></button>
+  <div class="lb-body"></div>
+</div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/lucide.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
