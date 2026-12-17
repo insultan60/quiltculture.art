@@ -10,33 +10,73 @@
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   const root = document.documentElement;
 
-  /* ---------- page-to-page transition: a quilt curtain wipes over, the next page loads, it lifts ---------- */
+  /* ---------- page-to-page transition ----------
+     Leaving: the page sinks and fades while five quilt strips rise in a soft wave.
+     Arriving: the strips lift away in the same wave and the new page eases up into place.
+     Pages are preloaded on hover, so the swap underneath the strips is near instant. */
   const curtain = document.createElement('div');
   curtain.className = 'curtain';
   curtain.setAttribute('aria-hidden', 'true');
   curtain.innerHTML = '<span></span><span></span><span></span><span></span><span></span>';
   document.body.appendChild(curtain);
+  const COVER_MS = 900;
+  const isPage = href => /^[a-z-]+\.html(#.*)?$/.test(href || '');
+  const here = location.pathname.split('/').pop() || 'index.html';
+
+  if (reduce) root.classList.remove('qc-cover');
   if (sessionStorage.getItem('qc-wipe') && !reduce) {
     sessionStorage.removeItem('qc-wipe');
     curtain.classList.add('is-in', 'no-anim');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.classList.add('page-arriving');
+    curtain.offsetWidth; // the real strips are in place before the painted stand-in is removed
+    root.classList.remove('qc-cover');
+    const lift = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       curtain.classList.remove('no-anim', 'is-in');
       curtain.classList.add('is-out');
+      root.classList.remove('page-arriving');
+      root.classList.add('page-arrived');
+      setTimeout(() => root.classList.remove('page-arrived'), 1400);
     }));
+    // lift once the fonts are in, so text doesn't jump as the strips pull away
+    Promise.race([document.fonts ? Promise.all(['800 1em Unbounded', '700 1em Unbounded', '400 1em "Nunito Sans"', '700 1em "Nunito Sans"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready) : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(lift);
   }
-  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('is-in'); });
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    curtain.classList.remove('is-in');
+    root.classList.remove('page-leaving', 'qc-cover');
+    leaving = false;
+  });
+
+  const preloaded = new Set();
+  function preload(href) {
+    const url = href.split('#')[0];
+    if (preloaded.has(url)) return;
+    preloaded.add(url);
+    const l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url;
+    document.head.appendChild(l);
+  }
+  ['pointerenter', 'focusin', 'touchstart'].forEach(ev => document.addEventListener(ev, e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && isPage(a.getAttribute('href'))) preload(a.getAttribute('href'));
+  }, { capture: true, passive: true }));
+
+  let leaving = false;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (!a || reduce || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    if (!a || reduce || leaving || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     const href = a.getAttribute('href');
-    if (!/^[a-z-]+\.html(#.*)?$/.test(href)) return;
-    const here = location.pathname.split('/').pop() || 'index.html';
-    if (href.split('#')[0] === here) return;
+    if (!isPage(href) || href.split('#')[0] === here) return;
     e.preventDefault();
+    leaving = true;
+    preload(href);
     sessionStorage.setItem('qc-wipe', '1');
+    if (typeof lenis !== 'undefined' && lenis) lenis.stop();
+    root.classList.add('page-leaving');
     curtain.classList.remove('is-out');
     curtain.classList.add('is-in');
-    setTimeout(() => (location.href = href), 620);
+    setTimeout(() => (location.href = href), COVER_MS);
   });
 
   /* ---------- icons ---------- */

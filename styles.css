@@ -907,15 +907,30 @@ ol, ul { padding: 0; list-style: none; }
 .contact-card b { font-family: var(--f-display); font-size: 1.25rem; }
 .contact-card span:last-child { overflow-wrap: anywhere; }
 
-/* page-to-page curtain: five quilt strips sweep up, then lift away */
+/* page-to-page curtain: five quilt strips rise in a soft wave, then lift away */
 .curtain { position: fixed; inset: 0; z-index: 9999; display: flex; pointer-events: none; }
-.curtain span { flex: 1; transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77, 0, .18, 1); }
-.curtain span:nth-child(1) { background: var(--magenta); }
-.curtain span:nth-child(2) { background: var(--gold); transition-delay: .04s; }
-.curtain span:nth-child(3) { background: var(--purple); transition-delay: .08s; }
-.curtain span:nth-child(4) { background: var(--teal); transition-delay: .12s; }
-.curtain span:nth-child(5) { background: var(--tangerine); transition-delay: .16s; }
+.curtain span {
+  flex: 1; margin-inline: -1px; transform: translateY(101%);
+  transition: transform .8s cubic-bezier(.65, 0, .35, 1);
+  transition-delay: calc(var(--d) * 55ms);
+}
+.curtain span:nth-child(1) { --d: 2; background: var(--magenta); }
+.curtain span:nth-child(2) { --d: 1; background: var(--gold); }
+.curtain span:nth-child(3) { --d: 0; background: var(--purple); }
+.curtain span:nth-child(4) { --d: 1; background: var(--teal); }
+.curtain span:nth-child(5) { --d: 2; background: var(--tangerine); }
 .curtain.is-in { pointer-events: auto; }
-.curtain.is-in span { transform: scaleY(1); }
-.curtain.is-out span { transform-origin: top; transition-duration: .7s; }
+.curtain.is-in span { transform: translateY(0); }
+.curtain.is-out span { transform: translateY(-101%); transition-duration: .9s; }
 .curtain.no-anim span { transition: none; }
+
+/* while a new page loads, the same five strips are already painted, so nothing flashes before the curtain lifts */
+html.qc-cover body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9998;
+  background: linear-gradient(90deg, var(--magenta) 0 20%, var(--gold) 20% 40%, var(--purple) 40% 60%, var(--teal) 60% 80%, var(--tangerine) 80%);
+}
+/* the old page fades softly under the strips; the new page fades in as they lift (opacity only: cheap and never jerky) */
+.page-leaving #main, .page-leaving .footer { transition: opacity .6s ease; opacity: 0; }
+.page-arriving #main { opacity: 0; }
+.page-arrived #main { transition: opacity .9s ease .2s; }
+@media (prefers-reduced-motion: reduce) { .curtain, html.qc-cover body::after { display: none; } }
